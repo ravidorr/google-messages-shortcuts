@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.1] - 2026-12-04
+
+### Fixed
+
+- Pin `readdir-glob` to 4.0.0 so the packaging toolchain no longer pulls the vulnerable `minimatch` 10.x (Dependabot alert 21)
+- Update the dev-only `cross-spawn` to the patched 7.1.2
+
 ## [1.16.0] - 2026-11-22
 
 ### Added
