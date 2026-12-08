@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.2] - 2026-12-08
+
+### Fixed
+
+- Pin the dev-only `minimatch` to 11.0.11 so no nested copy stays on the vulnerable 11.0.6-11.0.9 range (Dependabot alert 22)
+
 ## [1.16.1] - 2026-12-04
 
 ### Fixed
