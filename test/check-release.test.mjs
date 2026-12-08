@@ -98,8 +98,8 @@ describe('requiresRelease', () => {
 describe('release metadata validation', () => {
   it('reads package and manifest versions from the repository', () => {
     expect(readPackageVersion('HEAD')).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(readCurrentPackageJson().version).toBe('1.16.1');
-    expect(readCurrentManifest().version).toBe('1.16.1');
+    expect(readCurrentPackageJson().version).toBe('1.16.2');
+    expect(readCurrentManifest().version).toBe('1.16.2');
     expect(readChangedFiles('HEAD')).toEqual([]);
   });
 
@@ -186,17 +186,17 @@ describe('release metadata validation', () => {
 
     expect(() => runTagReleaseValidation()).toThrow('tag name is required');
     await writeFile('release-notes.md', 'Baseline notes\n');
-    expect(() => runTagReleaseValidation('v1.16.1')).not.toThrow();
+    expect(() => runTagReleaseValidation('v1.16.2')).not.toThrow();
   });
 
   it('routes command arguments to extraction, tagging, and release validation', async () => {
-    main(['node', 'script', '--extract-release-notes', '1.16.1']);
+    main(['node', 'script', '--extract-release-notes', '1.16.2']);
     await expect(readFile('release-notes.md', 'utf8')).resolves.toContain(
-      'Pin `readdir-glob`'
+      'Pin the dev-only `minimatch`'
     );
 
     await writeFile('release-notes.md', 'Baseline notes\n');
-    expect(() => main(['node', 'script', '--tag', 'v1.16.1'])).not.toThrow();
+    expect(() => main(['node', 'script', '--tag', 'v1.16.2'])).not.toThrow();
     expect(() => main(['node', 'script'], '0000000000000000000000000000000000000000')).not.toThrow();
   });
 
