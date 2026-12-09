@@ -441,6 +441,15 @@ describe('conversation shortcut pills', () => {
     expect(localThis).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
+  it('makes the pill host a block so the absolutely positioned group anchors to the row', () => {
+    disconnect = installConversationShortcutPills({ documentRoot: document });
+    const css = document.querySelector('[data-messages-shortcuts-pill-styles]').textContent;
+    const hostRule = css.match(/\[data-messages-shortcuts-pill-host\]\s*\{([^}]*)\}/)[1];
+
+    expect(hostRule).toContain('display: block');
+    expect(hostRule).toContain('position: relative');
+  });
+
   it('adds dark pill tokens without changing light pill styles', () => {
     disconnect = installConversationShortcutPills({ documentRoot: document });
     const localThis = document.querySelector('[data-messages-shortcuts-pill-styles]').textContent;
