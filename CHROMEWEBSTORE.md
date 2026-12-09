@@ -125,6 +125,7 @@ Each merge to `main` triggers the Publish Chrome Web Store workflow, which submi
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 1.16.3 | 2026-12-09 | Fix conversation shortcut pills rendering off-screen; no permission or store copy changes |
 | 1.16.2 | 2026-12-08 | Dependency security update only; no extension behavior, permission, or store copy changes |
 | 1.16.1 | 2026-12-04 | Dependency security updates only; no extension behavior, permission, or store copy changes |
 | 1.16.0 | 2026-11-22 | Copy message and Share on WhatsApp pills on conversations with a message preview; privacy and store disclosures updated for the user-initiated wa.me share |

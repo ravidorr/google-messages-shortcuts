@@ -84,6 +84,7 @@ function addStyles(documentRoot) {
     }
 
     [data-messages-shortcuts-pill-host] {
+      display: block;
       position: relative;
     }
 

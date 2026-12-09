@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.3] - 2026-12-09
+
+### Fixed
+
+- Conversation shortcut pills no longer render off-screen to the left of the list when Google Messages lays the row out as an inline element; the pill host is now a block
+
 ## [1.16.2] - 2026-12-08
 
 ### Fixed
