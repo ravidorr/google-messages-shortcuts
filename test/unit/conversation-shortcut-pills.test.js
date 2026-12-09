@@ -441,13 +441,26 @@ describe('conversation shortcut pills', () => {
     expect(localThis).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
-  it('makes the pill host a block so the absolutely positioned group anchors to the row', () => {
-    disconnect = installConversationShortcutPills({ documentRoot: document });
-    const css = document.querySelector('[data-messages-shortcuts-pill-styles]').textContent;
-    const hostRule = css.match(/\[data-messages-shortcuts-pill-host\]\s*\{([^}]*)\}/)[1];
+  it('makes the pill host a block so the absolutely positioned group anchors to the row', async () => {
+    const row = createConversationRow({ focused: true });
+    document.body.append(row);
 
-    expect(hostRule).toContain('display: block');
-    expect(hostRule).toContain('position: relative');
+    // Google Messages leaves the custom element at its default inline display.
+    expect(getComputedStyle(row).display).toBe('inline');
+
+    disconnect = installConversationShortcutPills({
+      documentRoot: document,
+      getShortcutLabels: vi.fn(async () => ({}))
+    });
+
+    await vi.waitFor(() => {
+      expect(row.hasAttribute('data-messages-shortcuts-pill-host')).toBe(true);
+    });
+
+    const hostStyle = getComputedStyle(row);
+
+    expect(hostStyle.display).toBe('block');
+    expect(hostStyle.position).toBe('relative');
   });
 
   it('adds dark pill tokens without changing light pill styles', () => {
