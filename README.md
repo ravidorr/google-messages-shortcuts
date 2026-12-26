@@ -232,7 +232,7 @@ This project requires Node.js 24.21.0 and npm 11.19.0, as pinned in `.nvmrc` and
 
 GitHub Actions posts overall and per-file coverage summaries to every pull request.
 
-Pull requests that change `src/`, `package.json`, or `tsconfig.json` must increase matching versions in `package.json` and `manifest.json`. Documentation, test, workflow, and tooling-only pull requests do not require a version bump.
+Pull requests that change `src/`, `package.json`, or `tsconfig.json` must increase matching versions in `package.json` and `manifest.json`. Documentation, test, workflow, tooling-only, and dev dependency bump pull requests (only `devDependencies` change in `package.json`) do not require a version bump.
 
 ## Chrome Web Store publishing
 

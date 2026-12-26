@@ -23,7 +23,7 @@ Thanks for contributing to Messages Shortcut Actions.
 
 1. Run `npm run lint`, `npm run typecheck`, and `npm run test:coverage`.
 2. Add or update tests for code changes.
-3. When `src/`, `package.json`, or `tsconfig.json` changes, add a `CHANGELOG.md` entry and make one SemVer version bump.
+3. When `src/`, `package.json`, or `tsconfig.json` changes, add a `CHANGELOG.md` entry and make one SemVer version bump. Dev dependency bumps (only `devDependencies` change in `package.json`) are exempt.
 4. Keep each pull request focused on one change.
 5. Use the tokens and components in `design-system/` for UI changes.
 
@@ -35,7 +35,7 @@ Please explain the change, include how it was tested, and update documentation w
 
 ## Release policy
 
-When a pull request or push to `main` changes `package.json`, `tsconfig.json`, or files under `src/`, CI requires a SemVer increase and a non-empty matching `CHANGELOG.md` section. Documentation, test, workflow, and tooling-only changes do not need a version bump.
+When a pull request or push to `main` changes `package.json`, `tsconfig.json`, or files under `src/`, CI requires a SemVer increase and a non-empty matching `CHANGELOG.md` section. Documentation, test, workflow, tooling-only, and dev dependency bump changes (only `devDependencies` change in `package.json`) do not need a version bump.
 
 ## Reporting bugs and requesting features
 
