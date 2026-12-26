@@ -22,7 +22,7 @@ Chrome extension for Google Messages Web that provides keyboard shortcuts, navig
 - Linters are strict (ESLint, Stylelint, html-validate, markdownlint). Do not weaken rules to pass.
 - UI work uses the tokens and components in `/design-system`. No hard-coded colors or spacing.
 - Pin Node 24.21.0 via `.nvmrc` and npm 11.19.0 via `package.json`. Keep `package-lock.json` committed.
-- Pull requests that change `src/`, `package.json`, or `tsconfig.json` update `CHANGELOG.md` and bump the version once per pull request. Docs-only, test-only, and tooling-only pull requests do not.
+- Pull requests that change `src/`, `package.json`, or `tsconfig.json` update `CHANGELOG.md` and bump the version once per pull request. Docs-only, test-only, tooling-only, and dev dependency bump pull requests (only `devDependencies` change in `package.json`) do not.
 - Track open work in `TODO.md`.
 - When creating or changing extension behavior, permissions, host access, store-facing copy, or release metadata, create or update [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md) (see the `chrome-extensions` skill in `.agents/skills/`).
 - In `CHROMEWEBSTORE.md`, Version History has no Status column: merging to `main` publishes automatically, and the Chrome Web Store dashboard is the source of truth for review status. Add a row for every version bump, newest first, and record rejections under Review Notes. This overrides the status column and Version History rejection notes in the vendored skill template.
