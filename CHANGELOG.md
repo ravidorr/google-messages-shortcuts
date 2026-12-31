@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.16.4] - 2026-12-31
+
+### Fixed
+
+- Pin the dev-only `minimatch` to 11.0.25 to leave the vulnerable 11.0.0-11.0.24 range (Dependabot alert 23)
+
 ## [1.16.3] - 2026-12-09
 
 ### Fixed
