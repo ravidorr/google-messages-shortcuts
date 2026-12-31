@@ -98,8 +98,8 @@ describe('requiresRelease', () => {
 describe('release metadata validation', () => {
   it('reads package and manifest versions from the repository', () => {
     expect(readPackageVersion('HEAD')).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(readCurrentPackageJson().version).toBe('1.16.3');
-    expect(readCurrentManifest().version).toBe('1.16.3');
+    expect(readCurrentPackageJson().version).toBe('1.16.4');
+    expect(readCurrentManifest().version).toBe('1.16.4');
     expect(readChangedFiles('HEAD')).toEqual([]);
   });
 
@@ -186,17 +186,17 @@ describe('release metadata validation', () => {
 
     expect(() => runTagReleaseValidation()).toThrow('tag name is required');
     await writeFile('release-notes.md', 'Baseline notes\n');
-    expect(() => runTagReleaseValidation('v1.16.3')).not.toThrow();
+    expect(() => runTagReleaseValidation('v1.16.4')).not.toThrow();
   });
 
   it('routes command arguments to extraction, tagging, and release validation', async () => {
-    main(['node', 'script', '--extract-release-notes', '1.16.3']);
+    main(['node', 'script', '--extract-release-notes', '1.16.4']);
     await expect(readFile('release-notes.md', 'utf8')).resolves.toContain(
-      'Conversation shortcut pills no longer render off-screen'
+      'Pin the dev-only `minimatch` to 11.0.25'
     );
 
     await writeFile('release-notes.md', 'Baseline notes\n');
-    expect(() => main(['node', 'script', '--tag', 'v1.16.3'])).not.toThrow();
+    expect(() => main(['node', 'script', '--tag', 'v1.16.4'])).not.toThrow();
     expect(() => main(['node', 'script'], '0000000000000000000000000000000000000000')).not.toThrow();
   });
 
